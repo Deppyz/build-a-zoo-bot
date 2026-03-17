@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="10">
+<title>Build a Zoo Bot</title>
+<style>
+body{font-family:sans-serif;background:#0c0c0e;color:#eee;
+     display:flex;flex-direction:column;align-items:center;
+     justify-content:center;min-height:100vh;margin:0;gap:20px;padding:20px;}
+.card{background:#141416;border:1px solid #2a2a30;border-radius:16px;
+      padding:28px 36px;text-align:center;min-width:280px;}
+h1{font-size:13px;color:#555;font-weight:400;margin-bottom:6px;
+   letter-spacing:.06em;text-transform:uppercase;}
+.big{font-size:56px;font-weight:700;color:#22c97a;font-variant-numeric:tabular-nums;}
+.timer{font-size:40px;font-weight:600;color:#e8e8ed;font-variant-numeric:tabular-nums;}
+.row{display:flex;justify-content:space-between;padding:8px 0;
+     border-bottom:1px solid #1c1c20;font-size:13px;color:#aaa;}
+.row:last-child{border-bottom:none;}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c97a;
+     display:inline-block;margin-right:8px;animation:p 2s infinite;}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+.badge{display:inline-block;background:#0d3d26;color:#22c97a;
+       border:1px solid #22c97a;padding:3px 12px;border-radius:20px;
+       font-size:11px;font-weight:700;margin-top:10px;letter-spacing:.06em;}
+.sub{font-size:12px;color:#555;margin-top:4px;}
+</style>
+</head><body>
+<div class="card">
+  <h1>Build a Zoo &bull; Tienda de comida</h1>
+  <div class="big">{{ count }}</div>
+  <div class="sub">refreshes enviados a Discord</div>
+  <div class="badge"><span class="dot"></span>LIVE 24/7</div>
+</div>
+<div class="card">
+  <h1>Proximo refresh en</h1>
+  <div class="timer">{{ restante // 60 }}:{{ "%02d" % (restante % 60) }}</div>
+</div>
+<div class="card" style="min-width:280px">
+  <h1 style="margin-bottom:14px">Historial reciente</h1>
+  {% for r in historial %}
+  <div class="row">
+    <span><span class="dot"></span>Refresh #{{ r.n }}</span>
+    <span style="color:#444;font-family:monospace">{{ r.hora }}</span>
+  </div>
+  {% endfor %}
+  {% if not historial %}
+  <div style="color:#333;font-size:13px;padding:8px 0">Esperando primer refresh...</div>
+  {% endif %}
+</div>
+</body></html>
